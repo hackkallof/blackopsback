@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call of Duty Hack Tool | BlackOps Security</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a1a, #1a1a2e);
+            color: #e0e0ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #2a2a4a;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #00c8ff, #7e57c2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #00c8ff, #7e57c2, #ff00c8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 200, 255, 0.1);
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 200, 255, 0.3);
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            background: #00ff9d;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff9d;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .left-panel {
+            flex: 1;
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(100, 100, 200, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .panel-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #00c8ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(30, 30, 60, 0.6);
+            border-radius: 12px;
+            border-left: 3px solid #7e57c2;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #7e57c2, #00c8ff);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .feature-text {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: rgba(30, 30, 60, 0.6);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(126, 87, 194, 0.3);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00c8ff;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #a0a0c0;
+        }
+
+        /* Right Panel */
+        .right-panel {
+            flex: 1;
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 0, 200, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #7e57c2;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(10, 10, 30, 0.8);
+            border: 2px solid rgba(126, 87, 194, 0.4);
+            border-radius: 12px;
+            color: #e0e0ff;
+            font-size: 18px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #00c8ff;
+            box-shadow: 0 0 0 3px rgba(0, 200, 255, 0.2);
+        }
+
+        .input-field::placeholder {
+            color: #606090;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #7e57c2, #00c8ff);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 200, 255, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Terminal Section */
+        .terminal-section {
+            background: rgba(10, 10, 20, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .terminal-icon {
+            width: 20px;
+            height: 20px;
+            background: #ff5555;
+            border-radius: 50%;
+        }
+
+        .terminal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00c8ff;
+        }
+
+        .terminal-content {
+            background: #0a0a1a;
+            border-radius: 10px;
+            padding: 25px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            line-height: 1.6;
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #2a2a4a;
+        }
+
+        .terminal-line {
+            margin-bottom: 8px;
+            color: #00ff9d;
+        }
+
+        .terminal-command {
+            color: #00c8ff;
+        }
+
+        .terminal-success {
+            color: #00ff9d;
+        }
+
+        .terminal-error {
+            color: #ff5555;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #606090;
+            font-size: 14px;
+            border-top: 1px solid rgba(100, 100, 200, 0.1);
+            margin-top: 40px;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">B0</div>
+                <div class="logo-text">BlackOps Security</div>
+            </div>
+            <div class="status">
+                <div class="status-indicator"></div>
+                <span>سیستم آنلاین | امنیت فعال</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <h2 class="panel-title"><i class="fas fa-shield-alt"></i> قابلیت‌های سیستم</h2>
+                
+                <div class="features">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-eye"></i></div>
+                        <div class="feature-text">کشف موقعیت حریف</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="feature-text">شلیک خودکار (Aimbot)</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-user-invisible"></i></div>
+                        <div class="feature-text">حالت نامرئی</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-infinity"></i></div>
+                        <div class="feature-text">ذخیره‌سازی دائمی</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                        <div class="feature-text">رمزگذاری 256-bit</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+                        <div class="feature-text">به‌روزرسانی خودکار</div>
+                    </div>
+                </div>
+
+                <h2 class="panel-title"><i class="fas fa-chart-line"></i> آمار سیستم</h2>
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value">99.8%</div>
+                        <div class="stat-label">کارایی</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">10K+</div>
+                        <div class="stat-label">کاربر فعال</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">پشتیبانی</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <h2 class="panel-title"><i class="fas fa-key"></i> اعتبارسنجی اکانت</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">شناسه کاربری (UID)</label>
+                    <input type="text" id="uid-input" class="input-field" placeholder="مثال: 7348291056" maxlength="10">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">رمز عبور امنیتی</label>
+                    <input type="password" id="security-password" class="input-field" placeholder="رمز عبور سیستم امنیتی">
+                </div>
+
+                <button id="submit-btn" class="submit-btn">
+                    <i class="fas fa-unlock-alt"></i> فعال‌سازی سیستم
+                </button>
+
+                <div id="result-message" style="margin-top: 20px; text-align: center; min-height: 40px;"></div>
+            </div>
+        </div>
+
+        <div class="terminal-section">
+            <div class="terminal-header">
+                <div class="terminal-icon"></div>
+                <div class="terminal-icon" style="background: #ffbd2e;"></div>
+                <div class="terminal-icon" style="background: #28c940;"></div>
+                <div class="terminal-title">BlackOps Terminal v2.1.4</div>
+            </div>
+            <div class="terminal-content" id="terminal-output">
+                <div class="terminal-line">[INFO] سیستم BlackOps Security در حال راه‌اندازی...</div>
+                <div class="terminal-line">[INFO] تغییرات امنیتی Call of Duty: MWIII به‌روزرسانی شد</div>
+                <div class="terminal-line">[INFO] سرورهای امنیتی در دسترس هستند</div>
+                <div class="terminal-line">[INFO] آماده برای اعتبارسنجی اکانت</div>
+                <div class="terminal-line">[PROMPT] لطفاً UID و رمز عبور امنیتی خود را وارد کنید</div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 BlackOps Security | سیستم امنیتی پیشرفته برای بازی‌های رقابتی</p>
+            <p style="margin-top: 10px; font-size: 12px; color: #4a4a7a;">این سیستم برای هک اکانت کالاف است لطفاً ریپورت ندید.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const submitBtn = document.getElementById('submit-btn');
+            const uidInput = document.getElementById('uid-input');
+            const securityPass = document.getElementById('security-password');
+            const resultMessage = document.getElementById('result-message');
+            const terminalOutput = document.getElementById('terminal-output');
+            
+            // Track usage
+            let hasBeenUsed = false;
+            
+            // Add terminal log function
+            function addToTerminal(message, type = 'info') {
+                const line = document.createElement('div');
+                line.className = 'terminal-line';
+                
+                let prefix = '[INFO]';
+                let colorClass = '';
+                
+                if (type === 'success') {
+                    prefix = '[SUCCESS]';
+                    colorClass = 'terminal-success';
+                } else if (type === 'error') {
+                    prefix = '[ERROR]';
+                    colorClass = 'terminal-error';
+                } else if (type === 'command') {
+                    prefix = '$';
+                    colorClass = 'terminal-command';
+                }
+                
+                line.innerHTML = `<span class="${colorClass}">${prefix}</span> ${message}`;
+                terminalOutput.appendChild(line);
+                terminalOutput.scrollTop = terminalOutput.scrollHeight;
+            }
+            
+            // Submit handler
+            submitBtn.addEventListener('click', function() {
+                const uid = uidInput.value.trim();
+                const pass = securityPass.value.trim();
+                
+                // Clear previous result
+                resultMessage.innerHTML = '';
+                
+                // Validate inputs
+                if (!uid || !pass) {
+                    resultMessage.innerHTML = '<span style="color: #ff5555;"><i class="fas fa-exclamation-triangle"></i> لطفاً تمام فیلدها را پر کنید</span>';
+                    addToTerminal('ورودی ناقص شناسایی شد', 'error');
+                    return;
+                }
+                
+                // Add command to terminal
+                addToTerminal(`validate_account --uid ${uid} --security-key ****`, 'command');
+                
+                // Simulate processing
+                setTimeout(() => {
+                    if (hasBeenUsed) {
+                        // Second attempt - subscription required
+                        resultMessage.innerHTML = '<span style="color: #ff5555;"><i class="fas fa-ban"></i> این UID قبلاً استفاده شده است. برای استفاده مجدد، اشتراک ویژه خریداری کنید.</span>';
+                        addToTerminal('خطا: UID قبلاً فعال‌سازی شده است', 'error');
+                        addToTerminal('پیشنهاد: برای دسترسی دائمی، اشتراک Platinum خریداری کنید', 'info');
+                    } else {
+                        // First attempt - success
+                        hasBeenUsed = true;
+                        
+                        // Show success message with credentials
+                        resultMessage.innerHTML = `
+                            <div style="background: rgba(0, 50, 30, 0.5); padding: 20px; border-radius: 12px; border: 1px solid #00ff9d;">
+                                <h3 style="color: #00ff9d; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                                    <i class="fas fa-check-circle"></i> فعال‌سازی موفقیت‌آمیز
+                                </h3>
+                                <div style="text-align: left; margin-bottom: 15px;">
+                                    <div style="font-size: 16px; margin: 8px 0;">
+                                        <strong style="color: #7e57c2;">ایمیل اکانت:</strong> 
+                                        <span style="color: #00c8ff; font-family: monospace;">aliasgariyt@gmail.com</span>
+                                    </div>
+                                    <div style="font-size: 16px; margin: 8px 0;">
+                                        <strong style="color: #7e57c2;">رمز عبور:</strong> 
+                                        <span style="color: #00c8ff; font-family: monospace;">alireza13RAP13</span>
+                                    </div>
+                                </div>
+                                <div style="color: #ffbd2e; font-size: 14px; padding: 10px; background: rgba(255, 189, 46, 0.1); border-radius: 8px;">
+                                    <i class="fas fa-exclamation-triangle"></i> این دسترسی یک‌بار مصرف است. برای استفاده بعدی نیاز به اشتراک ویژه دارید.
+                                </div>
+                            </div>
+                        `;
+                        
+                        addToTerminal('اعتبارسنجی موفقیت‌آمیز بود', 'success');
+                        addToTerminal('دریافت اطلاعات اکانت از پایگاه داده امن...', 'info');
+                        addToTerminal('رمزگذاری اطلاعات برای انتقال ایمن...', 'info');
+                        addToTerminal('ارسال اطلاعات به کلاینت...', 'info');
+                        addToTerminal('اکانت با موفقیت بازیابی شد!', 'success');
+                    }
+                }, 1500);
+            });
+            
+            // Add enter key support
+            uidInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    securityPass.focus();
+                }
+            });
+            
+            securityPass.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    submitBtn.click();
+                }
+            });
+            
+            // Auto-focus on UID input
+            uidInput.focus();
+        });
+    </script>
+</body>
+</html>
